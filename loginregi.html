@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login & Register</title>
+    <!-- Manrope Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #9F79FF;
+            --accent: #C18EFF;
+            --background: #0E0E0E;
+            --surface: #1e1e1e;
+            --input-bg: #252525;
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            padding: 25px;
+            background-color: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(193, 142, 255, 0.15);
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            background: var(--input-bg);
+            color: var(--text);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        button {
+            width: 80%;
+            padding: 12px;
+            background: linear-gradient(135deg, #C18EFF, #814BFF);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 12px #814BFF;
+        }
+
+        .toggle-link a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .toggle-link a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .popup {
+            position: fixed;
+            top: 20px;
+            right: -300px;
+            width: 250px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+            opacity: 0;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .popup.success { background: #28a745; }
+        .popup.error { background: #dc3545; }
+        .popup.show {
+            right: 20px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Form -->
+    <div class="container" id="login-container">
+        <h2>Login</h2>
+        <form id="login-form">
+            <input type="email" id="login-email" placeholder="Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <div class="toggle-link">
+            <p>Don't have an account? <a href="javascript:void(0);" onclick="toggleForms()">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Form -->
+    <div class="container" id="register-container" style="display:none;">
+        <h2>Register</h2>
+        <form id="register-form">
+            <input type="text" id="register-name" placeholder="Full Name" required>
+            <input type="email" id="register-email" placeholder="Email" required>
+            <input type="password" id="register-password" placeholder="Password" required>
+            <input type="password" id="register-confirm-password" placeholder="Confirm Password" required>
+            <button type="submit">Register</button>
+        </form>
+        <div class="toggle-link">
+            <p>Already have an account? <a href="javascript:void(0);" onclick="toggleForms()">Login</a></p>
+        </div>
+    </div>
+
+    <div id="popup-message" class="popup"></div>
+
+    <!-- Firebase SDK & Auth Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDRS7nm-IRWvsoF8f9xaScHoiMRXBsFC2Y",
+            authDomain: "stomks-d953d.firebaseapp.com",
+            projectId: "stomks-d953d",
+            storageBucket: "stomks-d953d.appspot.com",
+            messagingSenderId: "688026460539",
+            appId: "1:688026460539:web:3513203fa3221b06259dde",
+            measurementId: "G-42V8KT0GDE"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.toggleForms = function () {
+            const login = document.getElementById('login-container');
+            const register = document.getElementById('register-container');
+            login.style.display = login.style.display === "none" ? "block" : "none";
+            register.style.display = register.style.display === "none" ? "block" : "none";
+        };
+
+        function showPopup(message, type) {
+            const popup = document.getElementById("popup-message");
+            popup.innerText = message;
+            popup.className = `popup ${type} show`;
+            setTimeout(() => popup.classList.remove("show"), 3000);
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    showPopup("Login Successful!", "success");
+                    console.log("User:", userCredential.user);
+                })
+                .catch((error) => {
+                    let errorMessage;
+                    switch (error.code) {
+                        case "auth/user-not-found": errorMessage = "No account found."; break;
+                        case "auth/wrong-password": errorMessage = "Incorrect password."; break;
+                        case "auth/invalid-email": errorMessage = "Invalid email."; break;
+                        case "auth/too-many-requests": errorMessage = "Too many attempts. Try later."; break;
+                        default: errorMessage = "Login failed.";
+                    }
+                    showPopup(errorMessage, "error");
+                });
+        });
+
+        document.getElementById('register-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm-password').value;
+
+            if (password !== confirm) {
+                showPopup("Passwords do not match!", "error");
+                return;
+            }
+
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => updateProfile(userCredential.user, { displayName: name }))
+                .then(() => showPopup("Registration successful!", "success"))
+                .catch((error) => showPopup("Error: " + error.message, "error"));
+        });
+    </script>
+
+</body>
+</html>

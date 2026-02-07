@@ -1,0 +1,78 @@
+
+
+    .custom1 {
+        cursor: pointer;
+        border-radius: 1000px;
+        background: linear-gradient(to right, #DC9EBF, #A05DD5, #6C31DA);
+        background-size: 100% 100%;
+        border: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        transition: all 0.3s ease-in-out; /* Smooth transition */
+    }
+
+    .custom1 h3 {
+        transition: color 0.3s ease-in-out; /* Smooth text color transition */
+        display: flex;
+        align-items: center;
+        gap: 12px; /* Space between icon and text */
+    }
+
+    /* Styling for the circular icon */
+    .icon-circle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+        transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+
+    .icon-circle i {
+        font-size: 20px;
+    }
+
+    /* Hover Effect */
+    .custom1:hover {
+        
+    background: linear-gradient(to right, #fbfafe, #fbfafe, #fbfafe); /* Shift gradient */
+        transform: scale(1.05); /* Slightly increase size */
+    }
+
+    .custom1:hover h3 {  color: #3d2a5b; /* Ensure text remains readable */
+    }
+
+    .custom1:hover .icon-circle {
+        background-color: #3d2a5b29; /* Slightly lighter background */
+        transform: scale(1.1); /* Slightly increase icon size */
+    }
+
+    
+
+    .custom2 {
+        cursor: pointer;
+        border-radius: 15px;
+        background: linear-gradient(to right, #DC9EBF, #A05DD5, #6C31DA);
+        background-size: 100% 100%;
+        border: none;
+        width: 70%;
+        height: 100%;
+        transition: all 0.3s ease-in-out; /* Smooth transition */
+    }
+
+    .custom2 h3 {
+        transition: color 0.3s ease-in-out; /* Smooth text color transition */
+        display: flex;
+        align-items: center;
+    }
+
+  
+    /* Hover Effect */
+    .custom2:hover {
+        background: linear-gradient(to right, #fbfafe, #fbfafe, #fbfafe); /* Shift gradient */
+        color: #3d2a5b;
+        transform: scale(1.05); /* Slightly increase size */
+    }

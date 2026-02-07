@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Mods - Your One-Stop Shop for Modifications</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha384-..." crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+</head>
+<style>
+        body {
+            background-color: #120D16;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+    .custom-jumbotron {
+        text-align: center;
+        padding-top: 40px;
+        margin-top: 20px;
+        padding-left: 20px;
+        padding-bottom: 30px;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.932);
+    }
+
+    .display-4 {
+        font-weight: bold;
+    }
+
+    .custom-jumbotron2 {
+        width: 300px;
+        height: 100px;
+        background: linear-gradient(to bottom, rgb(31, 173, 239), rgb(100, 30, 252));
+        border: none;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        border-radius: 20px;
+        padding: 10px 20px;
+        box-shadow: 0 15px 20px rgba(0, 19, 128, 0.5);
+        transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    }
+
+    .custom-jumbotron2:hover {
+        transform: scale(1.05);
+        background: white;
+        color: black;
+        font-family: Arial, Helvetica, sans-serif;
+        box-shadow: 0 0 20px rgba(66, 128, 159, 0.8);
+    }
+
+    .custom-jumbotron2:hover h2,
+    .custom-jumbotron2:hover p {
+        font-weight: bold;
+        transition: font-weight 0.3s ease-in-out;
+    }
+
+    .custom-jumbotron2:hover h2 {
+        transform: scale(0.9);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .custom-jumbotron2:hover p {
+        transform: scale(1.05);
+        transition: transform 0.3s ease-in-out;
+    }
+    .custom-jumbotron5 {
+        text-align: center;
+        padding-top: 50px;
+        margin-top: 0px;
+        border-radius: 30px;
+        margin-bottom: 20px;
+        padding-bottom: 30px;
+        color: white;
+        background: linear-gradient(to top,rgb(4, 7, 44), rgb(36, 11, 89));
+        max-width: 80%;
+        align-items: center;
+        display: flex;
+        margin-left: 120px;
+        padding-left: 30px;
+        box-shadow: 0 12px 18px rgba(0, 0, 0, 0.422)inset;
+    }
+</style>
+
+
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">Investment Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-4">
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="account.html">Account</a></li>
+                    <li class="nav-item"><a class="nav-link " href="watchlist.html">Watchlist</a></li>
+                    <li class="nav-item"><a class="nav-link" href="wallet.html">Wallet</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="support.html">Support</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+<section style="margin-top: 0px;">
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="custom-jumbotron">
+                    <h1 class="display-4" style="text-align: left;">Contact Us</h1>
+                    <p class="lead display-5" style="text-align: left;">We'd love to hear from you. Contact us using the form below.</p>
+                </div>
+                <br>
+                <form id="contactForm" action="Contactsend.html" onsubmit="return check()">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Your Name">
+                        <span id="nameError" style="color: red;"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" class="form-control" id="email" placeholder="Your Email">
+                        <span id="emailError" style="color: red;"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Your Message"></textarea>
+                        <span id="textError" style="color: red;"></span>
+                    </div>
+                    <button type="submit" id="learnMore" class="btn custom-learn-button2 smooth-scroll">Send</button>
+                </form>
+                
+            </div>
+            <div class="col-md-6">
+                <div style="width: 100%; overflow: hidden; height: 750px; border-radius: 15px; margin-top: 20px;">
+                    <iframe 
+                       src="https://www.google.com/maps/d/embed?mid=1Yvi4VW136UE9lE-LlxbRGF7Yq6lp6d0&z=12&ehbc=2E312F&noprof=1"
+                       width="100%"
+                       height="793"
+                       frameborder="0"
+                       style="border:0; margin-top: -150px; border-radius: 15px;">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="" style="padding-bottom: 100px;">
+
+    <div class="row text-center" style="justify-content: center; padding-top: 0px;">
+        <div class="col-md-3">
+            <div class="custom-jumbotron2">
+                <h2 style="font-size: 26px; padding-top: 15px; margin-bottom: -7px;">Phone Number:</h2>
+                <p class="text-center">+91 836-9625651</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="custom-jumbotron2">
+                <h2 style="font-size: 26px; padding-top: 15px; margin-bottom: -7px;">Email:</h2>
+                <p class="text-center">los.santos.customs@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="custom-jumbotron2">
+                <h2 style="font-size: 26px; padding-top: 15px; margin-bottom: -7px;">Office Address:</h2>
+                <p class="text-center">Jogi Street, Patna, Bihar</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    function check() {
+        var name = document.getElementById("name").value;
+        var email = document.getElementById("email").value;
+        var nameError = document.getElementById("nameError");
+        var emailError = document.getElementById("emailError");
+        var text = document.getElementById("message").value;
+        var textError = document.getElementById("textError");
+
+    if (name === "" || name === null) {
+        nameError.textContent = "Enter a Name";
+        return false; 
+    } else {
+        nameError.textContent = ""; 
+    }
+    if (email === "" || email === null) {
+        emailError.textContent = "Enter a Email";
+        return false; 
+    } else {
+        emailError.textContent = "";
+    }
+    if (text === "" || text === null) {
+        textError.textContent = "Enter your Message";
+        return false;
+    } else {
+        textError.textContent = ""; 
+    }
+    return true; 
+    }
+    
+
+
+</script>
+
+<script>
+    // This function scrolls the page to the top when the page loads or is refreshed.
+    $(document).ready(function() {
+        // Scroll to the top of the page.
+        $('html, body').animate({ scrollTop: 0 }, 'slow');
+    });
+</script>
+</html>

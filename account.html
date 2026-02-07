@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Investment Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+</head>
+        <style>
+            
+            .card {
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .profile-img {
+        max-width: 180px;
+        border-radius: 50%;
+    }
+    /* Dark mode styles (default) */
+    body.dark-mode {
+        background-color: #120D16 !important;
+        color: white !important;
+    }
+    .dark-mode .card {
+        background-color: #1E1B22 !important;
+        color: white !important;
+    }
+    .dark-mode .btn {
+        background-color: #444 !important;
+        color: white !important;
+        border-color: #666 !important;
+    }
+    
+    /* Light mode styles */
+    body.light-mode {
+        background-color: #F9F5F6 !important;
+        color: black !important;
+    }
+    .light-mode .card {
+        background-color: white !important;
+        color: black !important;
+    }
+    .light-mode .btn {
+        background-color: #007bff !important;
+        color: white !important;
+        border-color: #007bff !important;
+    }
+    </style>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">Investment Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-4">
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="account.html">Account</a></li>
+                    <li class="nav-item"><a class="nav-link" href="watchlist.html">Watchlist</a></li>
+                    <li class="nav-item"><a class="nav-link" href="wallet.html">Wallet</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</head>
+<!-- Default to dark mode -->
+<body class="dark-mode">
+<div class="container mt-4">
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <img src="https://cdn-icons-png.flaticon.com/512/3177/3177440.png" alt="Profile Picture" class="profile-img mb-3 mx-auto">
+            <h4>John Smith</h4>
+            <p>Full Stack Developer<br>Bay Area, San Francisco, CA</p>
+        </div>
+        <button class="btn btn-primary mt-3 w-100">Notification Preferences</button>
+        <button class="btn btn-primary w-100 mt-2">Change Password</button> 
+    </div>
+    <div class="col-md-8">
+        <div class="card p-3">
+            <p><strong>Full Name:</strong> John Doe</p>
+            <p><strong>Email:</strong> johndoe@example.com</p>
+            <p><strong>Phone:</strong> +1 234 567 8900</p>
+            <p><strong>Demat Account:</strong> 1234-5678-9012</p>
+            <button class="btn btn-outline-primary" style="max-width: 150px;">Edit</button>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <div class="card p-3 h-100 d-flex flex-column">
+                    <div class="container">
+                        <h5 class="mt-5">Website Theme:</h5>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="themeToggle">
+                            <label class="form-check-label" for="themeToggle">Dark Mode</label>
+                        </div>
+                    </div>
+                    <div class="mt-auto"></div> <!-- Spacer to align content properly -->
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-3 h-100 d-flex flex-column">
+                    <h5>Bank Accounts</h5>
+                    <p><strong>Primary Bank A/c:</strong> Bank of America - **** 1234</p>
+                    <p><strong>Secondary Bank A/c:</strong> Bank of America - **** 1234</p>
+                    <button class="btn btn-primary w-100 mt-auto">Manage Bank Accounts</button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+const themeToggle = document.getElementById("themeToggle");
+const body = document.body;
+
+// Check local storage for theme preference and apply it
+if (localStorage.getItem("theme") === "light") {
+    body.classList.remove("dark-mode");
+    body.classList.add("light-mode");
+    themeToggle.checked = false;
+} else {
+    body.classList.remove("light-mode");
+    body.classList.add("dark-mode");
+    themeToggle.checked = true;
+}
+
+// Toggle theme and save preference
+themeToggle.addEventListener("change", function () {
+    if (themeToggle.checked) {
+        body.classList.remove("light-mode");
+        body.classList.add("dark-mode");
+        localStorage.setItem("theme", "dark");
+    } else {
+        body.classList.remove("dark-mode");
+        body.classList.add("light-mode");
+        localStorage.setItem("theme", "light");
+    }
+});
+});
+</script>
+</body>
+</html>

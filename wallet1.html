@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Styled Payment Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f17;
+      --panel: #181624;
+      --input-bg: #1e1b2c;
+      --text: #ffffff;
+      --label: #a3a3b5;
+      --primary: #b088f9;
+      --primary-dark: #8a5cf1;
+      --card-gradient: linear-gradient(135deg, #2e1065, #4c1d95);
+
+    }
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: var(--text);
+    }
+
+    .layout {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      padding: 40px;
+    }
+
+    .payment-container {
+      background: var(--panel);
+      border-radius: 20px;
+      padding: 30px;
+      width: 380px;
+      box-shadow: 0 8px 24px rgba(144, 104, 255, 0.15);
+    }
+
+    .payment-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .payment-header img {
+      width: 28px;
+      margin-right: 12px;
+    }
+
+    .payment-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--label);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .submit-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 10px var(--primary-dark);
+    }
+
+    .credit-card {
+      background: var(--card-gradient);
+      color: #fff;
+      width: 320px;
+      height: 200px;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(144, 104, 255, 0.3);
+      position: relative;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .credit-card .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .credit-card .chip {
+      width: 50px;
+    }
+
+    .credit-card .brand {
+      width: 60px;
+    }
+
+    .credit-card .card-number {
+      letter-spacing: 2px;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .credit-card .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 14px;
+    }
+
+    .card-holder, .card-expiry {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .order-summary {
+  margin-top: 30px;
+  border-top: 1px solid #2a2a3b;
+  padding-top: 20px;
+  font-size: 15px;
+  color: #e0e0f0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.summary-row.total {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 15px;
+}
+.right-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.order-summary {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(144, 104, 255, 0.12);
+  color: #e0e0f0;
+  font-size: 15px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.summary-row.total {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 14px;
+  color: #ffffff;
+  border-top: 1px solid #2d2d3d;
+  padding-top: 12px;
+}
+
+
+
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .credit-card {
+        width: 100%;
+      }
+
+      .payment-container {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- Left: Payment Form -->
+    <div class="payment-container">
+      <div class="payment-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/633/633611.png" alt="Card Icon" />
+        <h2>Payment Details</h2>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Card Number</label>
+        <input class="input-field" type="text" placeholder="1234 5678 9012 3456" />
+      </div>
+
+      <div class="input-row">
+        <div class="input-group" style="flex: 1;">
+          <label class="input-label">CVV Number</label>
+          <input class="input-field" type="text" placeholder="123" />
+        </div>
+
+        <div class="input-group" style="flex: 1;">
+          <label class="input-label">Expiry Date</label>
+          <input class="input-field" type="text" placeholder="MM / YY" />
+        </div>
+      </div>
+
+      <button class="submit-btn">Pay Now</button>
+      
+    </div>
+
+    <!-- Right: Fancy Card Preview -->
+    <!-- Right: Fancy Card Preview + Order Summary -->
+<div class="right-section">
+    <div class="credit-card">
+      <div class="top-row">
+        <img src="https://cdn-icons-png.flaticon.com/512/870/870910.png" class="chip" alt="Chip" />
+        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" class="brand" alt="Mastercard" />
+      </div>
+      <div class="card-number">**** **** **** 3456</div>
+      <div class="bottom">
+        <div class="card-holder">
+          <span class="label">Card Holder</span>
+          <span>John Doe</span>
+        </div>
+        <div class="card-expiry">
+          <span class="label">Expires</span>
+          <span>08/26</span>
+        </div>
+      </div>
+    </div>
+  
+    <!-- 🔻 Order Summary Below Card -->
+    <div class="order-summary">
+      <div class="summary-row">
+        <span>Order Number</span>
+        <span>#STP4021</span>
+      </div>
+      <div class="summary-row">
+        <span>Product</span>
+        <span>Premium Headphones</span>
+      </div>
+      <div class="summary-row">
+        <span>VAT (20%)</span>
+        <span>$12.00</span>
+      </div>
+      <div class="summary-row total">
+        <span>You Have to Pay</span>
+        <span>$72.00</span>
+      </div>
+    </div>
+  </div>
+  
+
+  </div>
+
+</body>
+</html>
